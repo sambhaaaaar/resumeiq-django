@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="brand">ResumeIQ</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/analyzer/">Analyzer</a>
+        <a href="/history/">History</a>
+
+        {% if user.is_authenticated %}
+            <span>Hello, {{ user.username }}</span>
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/" class="signup-btn">Sign Up</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+    <div class="topbar">
+        <h1>Analyze Your Resume</h1>
+        <a class="nav-link" href="/history/">View Analysis History</a>
+    </div>
+
+    <p class="subtitle">
+        Compare a resume with a job description and get a quick match score,
+        matched skills, and missing skills.
+    </p>
+
+    <form method="post" enctype="multipart/form-data" class="form-card">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if score is not None %}
+    <div class="result-card">
+        <h2>Your Resume Match Score</h2>
+        <div class="score-number">{{ score }}%</div>
+        <p class="result-text">
+            This score is based on keyword overlap and important skill matching.
+        </p>
+
+        <div class="skills-grid">
+            <div class="skill-panel">
+                <h3>Matched Skills</h3>
+                <div class="badge-wrap">
+                    {% for skill in matched_skills %}
+                        <span class="badge badge-good">{{ skill }}</span>
+                    {% empty %}
+                        <span>No matched skills found.</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="skill-panel">
+                <h3>Missing Skills</h3>
+                <div class="badge-wrap">
+                    {% for skill in missing_skills %}
+                        <span class="badge badge-missing">{{ skill }}</span>
+                    {% empty %}
+                        <span>No missing skills found.</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+</div>
+
+</body>
+</html>

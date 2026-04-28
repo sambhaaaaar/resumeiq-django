@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ResumeIQ</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">ResumeIQ</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/analyzer/">Analyzer</a>
+            <a href="/history/">History</a>
+
+            {% if user.is_authenticated %}
+                <span>Hello, {{ user.username }}</span>
+                <form action="/logout/" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/register/" class="signup-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">AI Resume Analyzer</p>
+            <h1>Check if your resume matches the job before you apply.</h1>
+            <p class="hero-text">
+                Paste resume text or upload a PDF, compare it with a job description,
+                and instantly see your score, matched skills, and missing skills.
+            </p>
+            <div class="hero-buttons">
+                <a href="/analyzer/" class="primary-btn">Try Analyzer</a>
+                <a href="/register/" class="secondary-btn">Create Account</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>ATS Match Score</h3>
+            <p>Quickly see how well your resume fits the target role.</p>
+        </div>
+        <div class="feature-card">
+            <h3>PDF Upload</h3>
+            <p>Upload resume PDFs or paste text directly into the analyzer.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Optional Accounts</h3>
+            <p>Use it freely, or sign up to keep your analysis history.</p>
+        </div>
+    </section>
+</body>
+</html>

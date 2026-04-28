@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <h1>Resume Analyzer</h1>
+            <a class="nav-link" href="/history/">View Analysis History</a>
+        </div>
+
+        <p class="subtitle">
+            Compare a resume with a job description and get a quick match score,
+            matched skills, and missing skills.
+        </p>
+
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        {% if score is not None %}
+            <div class="score-box">
+                <h2>Resume Score: {{ score }}%</h2>
+                <p>This score is based on keyword and skill matching.</p>
+
+                <div class="skills-grid">
+                    <div class="skill-panel">
+                        <h3>Matched Skills</h3>
+                        <ul>
+                            {% for skill in matched_skills %}
+                                <li>{{ skill }}</li>
+                            {% empty %}
+                                <li>No matched skills found.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="skill-panel">
+                        <h3>Missing Skills</h3>
+                        <ul>
+                            {% for skill in missing_skills %}
+                                <li>{{ skill }}</li>
+                            {% empty %}
+                                <li>No missing skills found.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

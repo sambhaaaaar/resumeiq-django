@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis History</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">ResumeIQ</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/analyzer/">Analyzer</a>
+            <a href="/history/">History</a>
+
+            {% if user.is_authenticated %}
+                <span>Hello, {{ user.username }}</span>
+                <form action="/logout/" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/register/" class="signup-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="topbar">
+            <h1>Analysis History</h1>
+            <a class="nav-link" href="/analyzer/">New Analysis</a>
+        </div>
+
+        {% if user.is_authenticated %}
+            <p class="subtitle">Your saved resume analyses.</p>
+        {% else %}
+            <p class="subtitle">Recent public analyses.</p>
+        {% endif %}
+
+        {% for analysis in analyses %}
+            <div class="analysis-card">
+                <h3>{{ analysis.candidate_name }}</h3>
+                <p><strong>Target Role:</strong> {{ analysis.target_role }}</p>
+                <p><strong>Score:</strong> <span class="history-score">{{ analysis.score }}%</span></p>
+                <p><strong>Created:</strong> {{ analysis.created_at }}</p>
+            </div>
+        {% empty %}
+            <div class="analysis-card">
+                <p>No analyses found yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
